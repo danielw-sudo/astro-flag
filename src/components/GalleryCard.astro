@@ -1,0 +1,50 @@
+---
+import type { GalleryItem } from '../lib/types';
+import { getGalleryImageUrl } from '../lib/api';
+import { SITE_CONFIG } from '../config';
+
+interface Props {
+  item: GalleryItem;
+}
+
+const { item } = Astro.props;
+const imgSrc = getGalleryImageUrl(item);
+const href = `${SITE_CONFIG.links.gallery}/${item.slug}`;
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class="gallery-card block">
+  <div class="relative overflow-hidden">
+    {imgSrc ? (
+      <img
+        src={imgSrc}
+        alt={item.title}
+        class="gallery-card-img"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      />
+    ) : (
+      <div class="w-full aspect-[4/3] bg-[var(--carta-deep)] flex items-center justify-center text-[var(--carta-accent)] text-3xl font-extrabold opacity-20">
+        {item.title.charAt(0).toUpperCase()}
+      </div>
+    )}
+  </div>
+  <div class="p-4 flex-1 flex flex-col">
+    <h3 class="text-sm font-bold text-[var(--text-primary)] tracking-tight truncate mb-1">
+      {item.title}
+    </h3>
+    {item.shortDesc && (
+      <p class="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed mb-2">
+        {item.shortDesc}
+      </p>
+    )}
+    {item.styles && item.styles.length > 0 && (
+      <div class="mt-auto flex flex-wrap gap-1 pt-2">
+        {item.styles.slice(0, 3).map((s) => (
+          <span class="text-[9px] font-medium text-[var(--text-secondary)] bg-[var(--carta-hover)] border border-[var(--carta-border)] px-2 py-0.5 rounded uppercase tracking-wider">
+            {s.title}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+</a>

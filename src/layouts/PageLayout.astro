@@ -1,0 +1,148 @@
+---
+import MainLayout from './MainLayout.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description?: string;
+    image?: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<MainLayout title={frontmatter.title} description={frontmatter.description}>
+  <article class="page-content">
+    <slot />
+  </article>
+</MainLayout>
+
+<style>
+  .page-content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  /* Heading hierarchy */
+  .page-content :global(h1) {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .page-content :global(h2) {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .page-content :global(h3) {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Body text */
+  .page-content :global(p) {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .page-content :global(strong) {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .page-content :global(a) {
+    color: var(--carta-accent);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .page-content :global(a:hover) {
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+
+  /* Images */
+  .page-content :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    border: 1px solid var(--carta-border);
+    margin: 2rem 0;
+  }
+
+  /* Lists */
+  .page-content :global(ul),
+  .page-content :global(ol) {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+
+  .page-content :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Blockquotes */
+  .page-content :global(blockquote) {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--carta-accent);
+    background: rgba(0, 163, 255, 0.04);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .page-content :global(blockquote p) {
+    margin-bottom: 0;
+    font-style: italic;
+  }
+
+  /* Code */
+  .page-content :global(code) {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    background: var(--carta-card);
+    border: 1px solid var(--carta-border);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .page-content :global(pre) {
+    background: var(--carta-card);
+    border: 1px solid var(--carta-border);
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  .page-content :global(pre code) {
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  /* Horizontal rule */
+  .page-content :global(hr) {
+    border: none;
+    border-top: 1px solid var(--carta-border);
+    margin: 2rem 0;
+  }
+</style>

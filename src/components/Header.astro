@@ -1,0 +1,62 @@
+---
+import ThemeToggle from './ThemeToggle.tsx';
+import { SITE_CONFIG } from '../config';
+
+const { links } = SITE_CONFIG;
+
+const navItems = [
+  { label: 'Tools', href: links.navi },
+  { label: 'Gallery', href: links.gallery },
+  { label: 'Prompts', href: links.lib },
+  { label: 'Blog', href: links.blog },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-[var(--carta-border)] backdrop-blur-xl" style="background: color-mix(in srgb, var(--carta-main) 95%, transparent)">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center space-x-2 sm:space-x-3 group shrink-0">
+        <img src="/icon-192.png" alt="Tools4All" class="w-8 h-8 rounded-lg" />
+        <span class="text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--carta-accent)] transition-colors">
+          Tools4All
+        </span>
+      </a>
+
+      <!-- Nav links (desktop) -->
+      <nav class="hidden sm:flex items-center space-x-6">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--carta-accent)] transition-colors"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Theme toggle -->
+      <ThemeToggle client:load />
+
+    </div>
+  </div>
+
+  <!-- Mobile nav -->
+  <div class="sm:hidden border-t border-[var(--carta-border)] overflow-x-auto scrollbar-hide">
+    <div class="flex items-center justify-center gap-4 px-4 py-2">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--carta-accent)] transition-colors whitespace-nowrap"
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>

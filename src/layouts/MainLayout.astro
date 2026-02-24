@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import '../styles/carta.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} — ${SITE_CONFIG.name}` : SITE_CONFIG.name;
+const pageDesc = description || SITE_CONFIG.description;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={pageDesc} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#00a3ff" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={`${SITE_CONFIG.url}/og-image.png`} />
+    <meta property="og:url" content={SITE_CONFIG.url} />
+    <meta property="og:site_name" content="Tools4All" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={`${SITE_CONFIG.url}/og-image.png`} />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <title>{pageTitle}</title>
+    <script is:inline>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body id="body-root" class="flex flex-col min-h-screen">
+    <Header />
+    <div class="pt-16 flex-1 flex flex-col">
+      <slot />
+    </div>
+    <Footer />
+  </body>
+</html>

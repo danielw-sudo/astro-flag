@@ -1,0 +1,42 @@
+---
+import type { Site } from '../lib/types';
+import { mediaUrl } from '../lib/api';
+import { SITE_CONFIG } from '../config';
+
+interface Props {
+  site: Site;
+}
+
+const { site } = Astro.props;
+const categoryName = site.category && typeof site.category === 'object' ? site.category.title : 'Tool';
+const thumbSrc = mediaUrl(site.thumbnailImage?.url);
+const href = `${SITE_CONFIG.links.navi}/${site.slug}`;
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class="nav-card block">
+  <div class="nav-snip">
+    {thumbSrc ? (
+      <img src={thumbSrc} alt={site.title} class="snip-img" loading="lazy" />
+    ) : (
+      <div class="w-full h-full flex items-center justify-center text-[var(--carta-accent)] text-2xl font-extrabold opacity-30">
+        {site.title.charAt(0).toUpperCase()}
+      </div>
+    )}
+  </div>
+  <div class="p-4 sm:p-5 flex-1 flex flex-col">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="text-sm font-bold text-[var(--text-primary)] tracking-tight truncate">
+        {site.title}
+      </h3>
+      {site.featured && (
+        <span class="text-[9px] mono text-[var(--carta-accent)] font-bold shrink-0 ml-2">FEATURED</span>
+      )}
+    </div>
+    <p class="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed mb-3">
+      {site.shortDesc || 'No description available.'}
+    </p>
+    <div class="mt-auto pt-3 border-t border-[var(--carta-border)]">
+      <span class="tag-pill">{categoryName}</span>
+    </div>
+  </div>
+</a>

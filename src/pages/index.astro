@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import SiteCard from '../components/SiteCard.astro';
+import GalleryCard from '../components/GalleryCard.astro';
+import { fetchFeaturedSites, fetchFeaturedGalleries } from '../lib/api';
+import { SITE_CONFIG } from '../config';
+
+const { links } = SITE_CONFIG;
+
+let featuredSites = [];
+let featuredGalleries = [];
+
+try {
+  featuredSites = await fetchFeaturedSites();
+} catch (e) {
+  console.warn('Failed to fetch featured sites:', e);
+}
+
+try {
+  featuredGalleries = await fetchFeaturedGalleries();
+} catch (e) {
+  console.warn('Failed to fetch featured galleries:', e);
+}
+---
+
+<MainLayout>
+  <!-- ═══ HERO ═══ -->
+  <section class="hero-container">
+    <div class="hero-content">
+      <span class="hero-badge">AI Toolbox · Beta</span>
+      <h1 class="hero-title">Discover trending apps,<br/>ready-to-use prompts, and more.</h1>
+      <p class="hero-subtitle">
+        Made plain, made possible, made for everyone — AI tools for all.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 mt-8" style="animation: fadeInUp 0.9s cubic-bezier(0.23, 1, 0.32, 1);">
+        <a href={links.navi} target="_blank" rel="noopener noreferrer" class="cta-btn">
+          Tools Directory
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+        <a href={links.lib} target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-outline">
+          Prompts & Skills
+        </a>
+        <a href={links.gallery} target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-outline">
+          Image Prompts
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURED TOOLS ═══ -->
+  {featuredSites.length > 0 && (
+    <section class="landing-section">
+      <div class="flex items-end justify-between mb-6">
+        <div>
+          <h2 class="landing-section-title">Featured Tools</h2>
+          <p class="landing-section-subtitle mb-0">Handpicked AI tools and resources</p>
+        </div>
+        <a href={links.navi} target="_blank" rel="noopener noreferrer" class="landing-section-link hidden sm:inline-flex items-center gap-1">
+          Browse all
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {featuredSites.map((site) => (
+          <SiteCard site={site} />
+        ))}
+      </div>
+      <div class="sm:hidden mt-4 text-center">
+        <a href={links.navi} target="_blank" rel="noopener noreferrer" class="landing-section-link">
+          Browse all tools &rarr;
+        </a>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══ FEATURED GALLERY ═══ -->
+  {featuredGalleries.length > 0 && (
+    <section class="landing-section border-t border-[var(--carta-border)]">
+      <div class="flex items-end justify-between mb-6">
+        <div>
+          <h2 class="landing-section-title">AI Art Gallery</h2>
+          <p class="landing-section-subtitle mb-0">Image generation prompts with samples, ready to use</p>
+        </div>
+        <a href={links.gallery} target="_blank" rel="noopener noreferrer" class="landing-section-link hidden sm:inline-flex items-center gap-1">
+          Explore gallery
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {featuredGalleries.map((item) => (
+          <GalleryCard item={item} />
+        ))}
+      </div>
+      <div class="sm:hidden mt-4 text-center">
+        <a href={links.gallery} target="_blank" rel="noopener noreferrer" class="landing-section-link">
+          Explore gallery &rarr;
+        </a>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══ PROMPTS & SKILLS LIBRARY ═══ -->
+  <section class="landing-section border-t border-[var(--carta-border)]">
+    <div class="lib-promo">
+      <div class="lib-promo-hero">
+        <div class="flex items-center justify-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-lg bg-[rgba(0,163,255,0.1)] border border-[rgba(0,163,255,0.2)] flex items-center justify-center">
+            <svg class="w-5 h-5 text-[var(--carta-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h2 class="landing-section-title mb-0">Prompts & Skills Library</h2>
+        </div>
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
+          Curated prompts and agent skills. Copy, adapt, generate, and ship.
+        </p>
+        <a href={links.lib} target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-outline text-sm">
+          Browse Library
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+      <div class="tag-cloud">
+        {[
+          'system-prompt', 'writing', 'editing', 'content', 'documentation',
+          'coding', 'code-review', 'security', 'research', 'analysis',
+          'photography', 'image-generation', 'idea-generation', 'business',
+          'business-strategy', 'startup', 'product-development', 'agent',
+        ].map((tag, i) => (
+          <a
+            href={`${links.lib}/prompts/tags/${tag}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={`tag-pill tag-color-${(i % 6) + 1}`}
+          >
+            {tag}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</MainLayout>
