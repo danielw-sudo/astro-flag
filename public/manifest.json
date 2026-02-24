@@ -1,7 +1,7 @@
 {
-  "name": "Tools4All",
-  "short_name": "Tools4All",
-  "description": "Discover trending apps, ready-to-use prompts, and more — AI tools for all",
+  "name": "Astro Flag",
+  "short_name": "AstroFlag",
+  "description": "A modern landing page template for multi-product portals",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#001220",

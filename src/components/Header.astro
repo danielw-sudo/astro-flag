@@ -5,9 +5,9 @@ import { SITE_CONFIG } from '../config';
 const { links } = SITE_CONFIG;
 
 const navItems = [
-  { label: 'Tools', href: links.navi },
+  { label: 'Products', href: links.navi },
   { label: 'Gallery', href: links.gallery },
-  { label: 'Prompts', href: links.lib },
+  { label: 'Docs', href: links.lib },
   { label: 'Blog', href: links.blog },
 ];
 ---
@@ -18,9 +18,11 @@ const navItems = [
 
       <!-- Logo -->
       <a href="/" class="flex items-center space-x-2 sm:space-x-3 group shrink-0">
-        <img src="/icon-192.png" alt="Tools4All" class="w-8 h-8 rounded-lg" />
+        <div class="w-8 h-8 bg-[var(--carta-accent)] rounded-lg flex items-center justify-center text-lg">
+          🚩
+        </div>
         <span class="text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--carta-accent)] transition-colors">
-          Tools4All
+          {SITE_CONFIG.name}
         </span>
       </a>
 
@@ -29,8 +31,6 @@ const navItems = [
         {navItems.map((item) => (
           <a
             href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
             class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--carta-accent)] transition-colors"
           >
             {item.label}
@@ -50,8 +50,6 @@ const navItems = [
       {navItems.map((item) => (
         <a
           href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
           class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--carta-accent)] transition-colors whitespace-nowrap"
         >
           {item.label}

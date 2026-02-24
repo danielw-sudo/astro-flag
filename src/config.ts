@@ -1,8 +1,12 @@
+// ━━━ SITE CONFIGURATION ━━━
+// Edit this file to customize your portal.
+// All components read from this single config.
+
 export const SITE_CONFIG = {
-  name: "Tools4All",
+  name: "Astro Flag",
   description:
-    "Discover trending apps, ready-to-use prompts, and more — AI tools for all",
-  url: "https://tools4all.ai",
+    "A modern landing page template for multi-product portals. Built with Astro, Tailwind, and the Carta design system.",
+  url: "https://your-domain.com",
   api: {
     baseUrl: import.meta.env.PUBLIC_API_URL || "http://localhost:3001",
     endpoints: {
@@ -11,9 +15,9 @@ export const SITE_CONFIG = {
     },
   },
   links: {
-    navi: "https://navi.tools4all.ai",
-    gallery: "https://gala.tools4all.ai",
-    lib: "https://lib.tools4all.ai",
-    blog: "https://blog.tools4all.ai",
+    navi: "#products",
+    gallery: "#gallery",
+    lib: "#library",
+    blog: "#blog",
   },
 } as const;
